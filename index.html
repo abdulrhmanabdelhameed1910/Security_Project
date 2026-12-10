@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CryptoTool – Caesar & Vigenère</title>
+    <link rel="stylesheet" href="Css/style.css">
+  </head>
+  <body>
+    <main>
+      <h1>CryptoTool</h1>
+      <p class="sub">
+        Caesar Cipher and Vigenère Cipher – encryption and decryption.
+      </p>
+
+      <section>
+        <h2>Encrypt and decrypt</h2>
+
+        <label for="algo">Algorithm</label>
+        <select id="algo">
+          <option value="caesar">Caesar Cipher</option>
+          <option value="vigenere">Vigenère Cipher</option>
+        </select>
+
+        <label for="key">Encryption key</label>
+        <input id="key" type="text" autocomplete="off" />
+        <p class="hint" id="keyHint"></p>
+
+        <label for="plain">Plaintext</label>
+        <textarea id="plain"></textarea>
+        <div class="row"><button id="btnEnc">Encrypt</button></div>
+
+        <label for="cipher">Ciphertext</label>
+        <textarea id="cipher"></textarea>
+        <div class="row"><button id="btnDec">Decrypt</button></div>
+
+        <label for="dec">Decrypted text</label>
+        <textarea id="dec" readonly></textarea>
+
+        <div class="row"><button id="btnClear" class="sec">Clear</button></div>
+        <div id="msg" role="alert"></div>
+      </section>
+
+      <section>
+        <h2>Test cases</h2>
+        <p class="hint">
+          Each case runs the same code as the buttons above. Encryption cases
+          also decrypt the result and compare it with the original text.
+        </p>
+        <div class="row"><button id="btnTests">Run all tests</button></div>
+        <div class="wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Algorithm</th>
+                <th>Case</th>
+                <th>Plaintext / key</th>
+                <th>Result</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="Js/main.js"></script>
+  </body>
+</html>
